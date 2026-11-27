@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Blog</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --text: #1f2937;
+      --card: #ffffff;
+      --accent: #2563eb;
+    }
+
+    body.dark {
+      --bg: #111827;
+      --text: #f3f4f6;
+      --card: #1f2937;
+      --accent: #3b82f6;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    header {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 24px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 26px;
+    }
+
+    #themeToggle {
+      background-color: var(--accent);
+      color: #ffffff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 20px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .card {
+      background-color: var(--card);
+      padding: 24px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 20px;
+    }
+
+    .date {
+      font-size: 13px;
+      opacity: 0.7;
+      margin: 0 0 12px;
+    }
+
+    .card p {
+      margin: 0;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>My Blog</h1>
+    <button id="themeToggle">Dark mode</button>
+  </header>
+
+  <main>
+    <article class="card">
+      <h2>Learning HTML the Easy Way</h2>
+      <p class="date">12 Nov 2026 &middot; 3 min read</p>
+      <p>HTML gives structure to a web page. Start with headings, paragraphs and lists, then slowly add images and links.</p>
+    </article>
+
+    <article class="card">
+      <h2>Why CSS Variables Are Useful</h2>
+      <p class="date">8 Nov 2026 &middot; 4 min read</p>
+      <p>With CSS variables you can change the colours of a whole website by editing only a few lines.</p>
+    </article>
+  </main>
+
+  <script>
+    const themeToggle = document.getElementById('themeToggle');
+    const savedTheme = localStorage.getItem('theme');
+
+    if (savedTheme === 'dark') {
+      document.body.classList.add('dark');
+      themeToggle.textContent = 'Light mode';
+    }
+
+    themeToggle.addEventListener('click', function () {
+      document.body.classList.toggle('dark');
+      const isDark = document.body.classList.contains('dark');
+      themeToggle.textContent = isDark ? 'Light mode' : 'Dark mode';
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    });
+  </script>
+
+</body>
+</html>
